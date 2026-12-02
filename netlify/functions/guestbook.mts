@@ -6,6 +6,22 @@ import type { Config, Context } from "@netlify/functions"
 
 const API = "https://api.netlify.com/api/v1"
 
+// Filtr obelg/wulgaryzmów: takie wpisy nie pokazują się na stronie
+// (zostają w panelu Netlify do usunięcia). Dopisuj słowa w razie potrzeby.
+const BLOCK = [
+  "nigg", "nigga", "czarnuch", "murzyn", "pedal", "pedał", "ciota", "cwel", "faggot", "fag", "retard", "kys",
+  "kurw", "chuj", "huj", "jeban", "jebac", "jebać", "pierdol", "spierdal", "suka", "dziwk", "szmat", "cipa", "kutas",
+  "fuck", "cunt", "whore", "slut", "bitch", "hitler", "heil", "88",
+]
+const norm = (t: string) =>
+  t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l")
+    .replace(/[0@]/g, "o").replace(/[1!|]/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/\$/g, "s")
+    .replace(/[^a-z]/g, "")
+const blocked = (t: string) => {
+  const n = norm(t)
+  return BLOCK.some((w) => (/^\d+$/.test(w) ? new RegExp(`(^|\\D)${w}(\\D|$)`).test(t) : n.includes(norm(w))))
+}
+
 export default async (req: Request, context: Context) => {
   const token = Netlify.env.get("NETLIFY_TOKEN")
   if (!token) return Response.json({ error: "missing token" }, { status: 500 })
@@ -28,7 +44,7 @@ export default async (req: Request, context: Context) => {
         msg: String(s.data?.wiadomosc ?? "").trim().slice(0, 280),
         date: new Date(s.created_at).toLocaleDateString("pl-PL", { timeZone: "Europe/Warsaw" }),
       }))
-      .filter((e) => e.nick && e.msg)
+      .filter((e) => e.nick && e.msg && !blocked(e.nick) && !blocked(e.msg))
 
     return Response.json(entries, { headers: cache() })
   } catch (err) {

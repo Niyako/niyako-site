@@ -173,6 +173,17 @@ body.in .gate{opacity:0;pointer-events:none}
 @keyframes fl{50%{transform:scaleY(.85) translateX(1px)}}
 .pfp{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.cake{transition:opacity .3s}.cake .fl{animation:none}}
+.np{display:none;margin:8px auto 0;max-width:340px;align-items:center;gap:10px;padding:6px 10px 6px 6px;border:1px solid var(--line);border-radius:8px;background:rgba(4,8,20,.55);text-decoration:none;text-align:left}
+.np.on{display:flex}
+.np img{width:38px;height:38px;border-radius:4px;flex:none;object-fit:cover}
+.np span{display:block;font-size:12px;color:#1DB954}
+.np b{display:block;font-weight:400;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np em{display:block;font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np div{min-width:0}
+.soc a.live::after{content:"LIVE";position:absolute;top:-6px;right:-10px;font:700 10px/1 "Space Mono",monospace;padding:3px 5px;border-radius:4px;background:#e5313a;color:#fff}
+.visits{margin-top:6px;text-align:center;font-size:12px;color:#55628a}
+.setup{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;margin:0}
+.setup dt{color:var(--mute)}.setup dd{margin:0}
 .toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:11;background:#0a1226;border:1px solid var(--line);border-radius:6px;padding:8px 14px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.bg,.gate span,.cur{animation:none}}
@@ -194,6 +205,7 @@ body.in .gate{opacity:0;pointer-events:none}
       <h1>Niyako</h1>
       <div class="sub"><span data-t="where">gdzieś między blokami</span> · <b id="clock">--:--</b></div>
       <div class="status" id="status"><b id="sttag" class="tag">[offline]</b><span id="sttxt"></span></div>
+      <a class="np" id="np" target="_blank" rel="noopener"><img id="npimg" alt=""><div><span data-t="npLabel">teraz słucham</span><b id="npsong"></b><em id="npart"></em></div></a>
       <p class="bio" id="bio" aria-live="polite"></p>
       <nav class="soc" aria-label="socials">
         <a href="#" data-k="discord" title="discord" aria-label="Discord" style="--c:#5865F2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
@@ -225,6 +237,10 @@ body.in .gate{opacity:0;pointer-events:none}
       <div class="grid" id="grid"></div>
       </div></div>
     </div>
+    <div class="list sec2" id="setupbox" hidden>
+      <p data-t="headSetup">// setup</p>
+      <dl class="setup" id="setup"></dl>
+    </div>
     <div class="list sec2">
       <button class="galtog" id="kicktog" aria-expanded="false" aria-controls="kickbody"><span data-t="headKick">// stream na kicku</span> <em id="kicklive"></em><i aria-hidden="true">+</i></button>
       <div class="galbody" id="kickbody"><div class="galin">
@@ -249,6 +265,7 @@ body.in .gate{opacity:0;pointer-events:none}
     </div>
     <p class="cta" data-t="cta">chcesz coś o mnie wiedzieć? pisz śmiało na <a href="https://discord.com/users/954297806452043786" target="_blank" rel="noopener">discordzie</a></p>
     <div class="foot" data-t="foot">ekstern · vibe coded o 3 w nocy</div>
+    <div class="visits" id="visits"></div>
     <div class="hint" data-t="hint">psst… wciśnij <kbd>B</kbd> · kliknij 5× w avatar</div>
   </div>
 </main>
@@ -292,14 +309,25 @@ const DISCORD="niyako2137";
 /* ===== EASTER EGG (klawisz B) =====
    Wklej ID filmu z YouTube, np. dla https://www.youtube.com/watch?v=ABC123xyz wpisz "ABC123xyz".
    Puste = gra wbudowany dub. */
+/* ===== SETUP: wpisz sprzęt, np. ["komputer","Ryzen 7 / RTX 4070"]. Pusta lista = sekcja ukryta. ===== */
+const SETUP=[
+ ["procesor","Intel Core i5-12400F"],
+ ["grafika","NVIDIA RTX 3060 12 GB"],
+ ["ram","16 GB"],
+ ["peryferia","Logitech G102 · Logitech G213 · Corsair HS80"],
+ ["vr","HTC Vive Pro 2"],
+ ["tracking","3× Vive Tracker · 2× SteamVR Base Station 2.0"],
+ ["dj","rekordbox · Serato"],
+ ["stream","mikrofon z HS80 · DJI Osmo Action 4"]
+];
 const YT_ID="eX_Iq5bzHu4";
 const T={
- pl:{cakeTxt:"kiedyś tu były torty",hint:"psst… wciśnij <kbd>B</kbd> · kliknij 5× w avatar",headKick:"// stream na kicku",kickNote:"jak nie streamuję, odtwarzacz pokaże offline ·",headGb:"// księga gości",gbNote:"spam jest filtrowany automatycznie",gbSend:"wyślij",gbOk:"dzięki! wpis pojawi się za chwilę",gbErr:"coś nie wyszło, spróbuj za chwilę",gbEmpty:"jeszcze pusto, bądź pierwszy",phNick:"nick",phMsg:"zostaw coś po sobie (max 280 znaków)",stOnline:"nie śpię",stIdle:"zaraz wracam",stDnd:"nie przeszkadzać",tagVrc:"[w vrchat]",stVrc:"siedzę w vrchacie, wpadaj",tNight:"o, ty też nie śpisz?",tMorning:"o tej porze jeszcze śpię",tDay:"dzień, pewnie coś maluję albo gram",tEve:"wieczór, zaraz moja pora",where:"gdzieś między blokami",headGal:"// zdjęcia",cNat:"dzień",cZw:"zwierzęta",cNoc:"noc",cInd:"industrial",cBlk:"bloki",eggCap:"odmulanie w toku… · klik albo Esc, żeby wrócić",eggSong:"▶ oryginał: Natural Dread Killaz – Ratata",cFig:"figurki",head:"// co robię",headAbout:"// o mnie",about:"mam 26 lat, gadam po polsku i angielsku. jestem semi mute, więc więcej piszę niż mówię. punk w sercu, ale słucham wszystkiego. legalny stoner, puff &amp; chill. od 9 roku życia mam epilepsję, dlatego tutaj nic nie miga. hard cover, warm heart.",cta:"chcesz coś o mnie wiedzieć? pisz śmiało na <a href=\"https://discord.com/users/954297806452043786\" target=\"_blank\" rel=\"noopener\">discordzie</a>",
+ pl:{cakeTxt:"kiedyś tu były torty",npLabel:"teraz słucham",headSetup:"// setup",vis:"jesteś {n}. gościem tutaj",vrcFor:"od",hint:"psst… wciśnij <kbd>B</kbd> · kliknij 5× w avatar",headKick:"// stream na kicku",kickNote:"jak nie streamuję, odtwarzacz pokaże offline ·",headGb:"// księga gości",gbNote:"spam jest filtrowany automatycznie",gbSend:"wyślij",gbOk:"dzięki! wpis pojawi się za chwilę",gbErr:"coś nie wyszło, spróbuj za chwilę",gbEmpty:"jeszcze pusto, bądź pierwszy",phNick:"nick",phMsg:"zostaw coś po sobie (max 280 znaków)",stOnline:"nie śpię",stIdle:"zaraz wracam",stDnd:"nie przeszkadzać",tagVrc:"[w vrchat]",stVrc:"siedzę w vrchacie, wpadaj",tNight:"o, ty też nie śpisz?",tMorning:"o tej porze jeszcze śpię",tDay:"dzień, pewnie coś maluję albo gram",tEve:"wieczór, zaraz moja pora",where:"gdzieś między blokami",headGal:"// zdjęcia",cNat:"dzień",cZw:"zwierzęta",cNoc:"noc",cInd:"industrial",cBlk:"bloki",eggCap:"odmulanie w toku… · klik albo Esc, żeby wrócić",eggSong:"▶ oryginał: Natural Dread Killaz – Ratata",cFig:"figurki",head:"// co robię",headAbout:"// o mnie",about:"mam 26 lat, gadam po polsku i angielsku. jestem semi mute, więc więcej piszę niż mówię. punk w sercu, ale słucham wszystkiego. legalny stoner, puff &amp; chill. od 9 roku życia mam epilepsję, dlatego tutaj nic nie miga. hard cover, warm heart.",cta:"chcesz coś o mnie wiedzieć? pisz śmiało na <a href=\"https://discord.com/users/954297806452043786\" target=\"_blank\" rel=\"noopener\">discordzie</a>",
   dj:"dj <em>— okazjonalnie coś pogram</em>",stream:"streamy <em>— na kicku, wpadaj</em>",vrc:"vrchat <em>— trusted, od 2018, rozmowy o 4 rano</em>",
   edit:"edity awatarów <em>— głównie dla siebie, nie sprzedaję, z szacunku dla twórców</em>",photo:"fotografia <em>— najlepiej nocą</em>",mini:"maluję figurki <em>— razem z partnerem</em>",
   print:"druk 3d <em>— jeszcze nie, ale niedługo</em>",foot:"ekstern · vibe coded o 3 w nocy",copied:"skopiowano nick discorda: ",
   bio:["chill/girl","Niyako, bo w sumie jestem nijaka","26 lat, gadam po polsku i angielsku","mam do siebie spory dystans, śmiej się śmiało","czasem semi mute, jak chcę odpocząć albo się zjarałam","punk w sercu, ale słucham wszystkiego","legalny stoner, puff & chill","epilepsja od 9 roku życia, więc nic tu nie miga","kiedyś cukiernik, teraz trochę wszystkiego","hard cover, warm heart","gdzieś jestem xddd"]},
- en:{cakeTxt:"there used to be cakes here",hint:"psst… press <kbd>B</kbd> · click the avatar 5×",headKick:"// stream on kick",kickNote:"when I'm not live, the player shows offline ·",headGb:"// guestbook",gbNote:"spam is filtered automatically",gbSend:"send",gbOk:"thanks! your entry will show up in a moment",gbErr:"something went wrong, try again in a bit",gbEmpty:"empty for now, be the first",phNick:"nick",phMsg:"leave something behind (max 280 chars)",stOnline:"not sleeping",stIdle:"be right back",stDnd:"do not disturb",tagVrc:"[in vrchat]",stVrc:"hanging out in vrchat, come join",tNight:"oh, you're not sleeping either?",tMorning:"at this hour I'm still asleep",tDay:"daytime, probably painting or gaming",tEve:"evening, almost my time",where:"somewhere between the blocks",headGal:"// photos",cNat:"day",cZw:"animals",cNoc:"night",cInd:"industrial",cBlk:"blocks",eggCap:"de-stressing in progress… · click or Esc to go back",eggSong:"▶ original: Natural Dread Killaz – Ratata",cFig:"minis",head:"// what i do",headAbout:"// about me",about:"26, i speak polish and english. semi mute, so i type more than i talk. punk at heart, but i listen to everything. legal stoner, puff &amp; chill. epileptic since i was 9, that's why nothing flashes here. hard cover, warm heart.",cta:"wanna know something about me? just text me on <a href=\"https://discord.com/users/954297806452043786\" target=\"_blank\" rel=\"noopener\">discord</a>",
+ en:{cakeTxt:"there used to be cakes here",npLabel:"now playing",headSetup:"// setup",vis:"you're visitor no. {n}",vrcFor:"for",hint:"psst… press <kbd>B</kbd> · click the avatar 5×",headKick:"// stream on kick",kickNote:"when I'm not live, the player shows offline ·",headGb:"// guestbook",gbNote:"spam is filtered automatically",gbSend:"send",gbOk:"thanks! your entry will show up in a moment",gbErr:"something went wrong, try again in a bit",gbEmpty:"empty for now, be the first",phNick:"nick",phMsg:"leave something behind (max 280 chars)",stOnline:"not sleeping",stIdle:"be right back",stDnd:"do not disturb",tagVrc:"[in vrchat]",stVrc:"hanging out in vrchat, come join",tNight:"oh, you're not sleeping either?",tMorning:"at this hour I'm still asleep",tDay:"daytime, probably painting or gaming",tEve:"evening, almost my time",where:"somewhere between the blocks",headGal:"// photos",cNat:"day",cZw:"animals",cNoc:"night",cInd:"industrial",cBlk:"blocks",eggCap:"de-stressing in progress… · click or Esc to go back",eggSong:"▶ original: Natural Dread Killaz – Ratata",cFig:"minis",head:"// what i do",headAbout:"// about me",about:"26, i speak polish and english. semi mute, so i type more than i talk. punk at heart, but i listen to everything. legal stoner, puff &amp; chill. epileptic since i was 9, that's why nothing flashes here. hard cover, warm heart.",cta:"wanna know something about me? just text me on <a href=\"https://discord.com/users/954297806452043786\" target=\"_blank\" rel=\"noopener\">discord</a>",
   dj:"dj <em>— spinning a set now and then</em>",stream:"streams <em>— on kick, come hang</em>",vrc:"vrchat <em>— trusted, since 2018, 4am talks</em>",
   edit:"avatar edits <em>— mostly for myself, never sold, out of respect for creators</em>",photo:"photography <em>— night is best</em>",mini:"painting miniatures <em>— together with my partner</em>",
   print:"3d printing <em>— not yet, but soon</em>",foot:"extern · vibe coded at 3am",copied:"discord username copied: ",
@@ -320,7 +348,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;
   document.querySelectorAll("[data-t]").forEach(el=>el.innerHTML=T[l][el.dataset.t]);
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
   try{localStorage.setItem("niyako-lang",l)}catch(e){}
-  try{renderStatus();renderGb();$("#gbnick").placeholder=T[l].phNick;$("#gbmsg").placeholder=T[l].phMsg}catch(e){}
+  try{renderStatus();renderGb();renderVisits();$("#gbnick").placeholder=T[l].phNick;$("#gbmsg").placeholder=T[l].phMsg}catch(e){}
   bi=0;restartBio();if(typeof renderGal==="function")try{renderGal()}catch(e){}}
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
 
@@ -596,10 +624,10 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape")closeEgg()});
 
 /* ---- status: discord (lanyard) + pora dnia ---- */
-const DOT={online:"online",idle:"idle",dnd:"dnd",offline:"offline"};let dstat="offline",inVrc=false;
+const DOT={online:"online",idle:"idle",dnd:"dnd",offline:"offline"};let dstat="offline",inVrc=false,vrcStart=0;
 function hourPL(){try{return +new Date().toLocaleString("en-GB",{hour:"2-digit",hour12:false,timeZone:"Europe/Warsaw"})}catch(e){return new Date().getHours()}}
 function renderStatus(){const t=T[lang],h=hourPL();let tag,cls,txt;
-  if(inVrc&&dstat!=="offline"){tag=t.tagVrc;cls="vrc";txt=t.stVrc}
+  if(inVrc&&dstat!=="offline"){tag=t.tagVrc;cls="vrc";txt=t.stVrc;if(vrcStart){const m=Math.max(0,Math.floor((Date.now()-vrcStart)/60000));txt+=" · "+t.vrcFor+" "+(m>=60?Math.floor(m/60)+" h "+(m%60)+" min":m+" min")}}
   else if(dstat==="online"){tag="[online]";cls="online";txt=t.stOnline}
   else if(dstat==="idle"){tag="[afk]";cls="idle";txt=t.stIdle}
   else if(dstat==="dnd"){tag="[dnd]";cls="dnd";txt=t.stDnd}
@@ -607,7 +635,10 @@ function renderStatus(){const t=T[lang],h=hourPL();let tag,cls,txt;
   const g=$("#sttag");g.textContent=tag;g.className="tag "+cls;$("#sttxt").textContent=txt;$("#pfpdot").className=cls||"offline"}
 async function pollDiscord(){try{const r=await fetch("https://api.lanyard.rest/v1/users/954297806452043786",{cache:"no-store"});const j=await r.json();
   if(j&&j.success&&j.data){if(DOT[j.data.discord_status])dstat=j.data.discord_status;
-    inVrc=(j.data.activities||[]).some(a=>/vrchat/i.test(a.name||""))}}catch(e){}renderStatus()}
+    const v=(j.data.activities||[]).find(a=>/vrchat/i.test(a.name||""));inVrc=!!v;vrcStart=v&&v.timestamps&&v.timestamps.start||0;
+    const np=$("#np"),sp=j.data.listening_to_spotify&&j.data.spotify;
+    if(sp){np.classList.add("on");np.href="https://open.spotify.com/track/"+encodeURIComponent(sp.track_id||"");$("#npsong").textContent=sp.song||"";$("#npart").textContent=sp.artist||"";
+      const im=$("#npimg");if(sp.album_art_url&&/^https:\/\//.test(sp.album_art_url))im.src=sp.album_art_url;else im.removeAttribute("src")}else np.classList.remove("on")}}catch(e){}renderStatus()}
 pollDiscord();setInterval(pollDiscord,60000);
 
 /* ---- kursor: dym ---- */
@@ -647,6 +678,18 @@ $("#gbform").addEventListener("submit",async e=>{e.preventDefault();const f=e.ta
 let pc=0,pct,cakeT;
 $(".pfp").addEventListener("click",()=>{pc++;clearTimeout(pct);pct=setTimeout(()=>pc=0,1500);
   if(pc>=5){pc=0;const c=$("#cake");c.classList.add("on");clearTimeout(cakeT);cakeT=setTimeout(()=>c.classList.remove("on"),3200)}});
+
+/* ---- setup ---- */
+if(SETUP.length){$("#setupbox").hidden=false;$("#setup").innerHTML=SETUP.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}
+/* ---- licznik odwiedzin ---- */
+(async()=>{let id=null;try{id=localStorage.getItem("niyako-vid")}catch(e){}
+  const isNew=!id;if(!id){id=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));try{localStorage.setItem("niyako-vid",id)}catch(e){}}
+  try{const r=await fetch("/api/visits",isNew?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id})}:{cache:"no-store"});
+    const j=await r.json();if(typeof j.count==="number"&&j.count>0){visitN=j.count;renderVisits()}}catch(e){}})();
+let visitN=0;function renderVisits(){if(visitN)$("#visits").textContent=T[lang].vis.replace("{n}",visitN)}
+/* ---- kick live ---- */
+async function pollKick(){try{const r=await fetch("/api/kick");const j=await r.json();const a=document.querySelector('.soc a[data-k="kick"]');a.classList.toggle("live",!!j.live);$("#kicklive").textContent=j.live?"● live":""}catch(e){}}
+pollKick();setInterval(pollKick,90000);
 
 setLang(lang);
 $("#gate").addEventListener("click",()=>{document.body.classList.add("in");$("#gate").tabIndex=-1;try{startAudio()}catch(e){}restartBio()});

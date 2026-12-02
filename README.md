@@ -1,9 +1,5 @@
-# Niyako
+# niyako
 
-Wizytówka Niyako, hostowana na Netlify.
+ekstern · vibe coded o 3 w nocy
 
-- `public/` – strona (index.html, zdjęcia w `g/`)
-- `netlify/functions/guestbook.mts` – pokazuje wpisy z księgi gości (Netlify Forms)
-- `netlify.toml` – ustawienia Netlify
-
-Wpisy usuwasz w Netlify: Forms → guestbook → Delete.
+→ https://niyakoo.netlify.app
